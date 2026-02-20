@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ruleta 1-25</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial, sans-serif;
+  background:#f4f4f4;
+  margin-top:40px;
+}
+
+.ruleta-container{
+  position:relative;
+  width:300px;
+  height:300px;
+  margin:40px auto;
+}
+
+.ruleta{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:5px solid #222;
+  position:relative;
+  transition: transform 4s ease-out;
+}
+
+.numero{
+  position:absolute;
+  width:50%;
+  height:50%;
+  transform-origin:100% 100%;
+  text-align:right;
+  padding-right:10px;
+  font-size:14px;
+}
+
+.indicador{
+  position:absolute;
+  top:-15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  border-bottom:20px solid red;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  cursor:pointer;
+  border:none;
+  border-radius:8px;
+  background:#222;
+  color:white;
+}
+</style>
+</head>
+<body>
+
+<h2>Ruleta del 1 al 25</h2>
+
+<div class="ruleta-container">
+  <div class="indicador"></div>
+  <div class="ruleta" id="ruleta"></div>
+</div>
+
+<button onclick="girar()">Girar</button>
+
+<script>
+const ruleta = document.getElementById("ruleta");
+const total = 25;
+const angulo = 360 / total;
+
+// Crear segmentos numerados del 1 al 25
+for(let i=1;i<=total;i++){
+  let segmento = document.createElement("div");
+  segmento.className = "numero";
+  segmento.style.transform = `rotate(${angulo*i}deg) skewY(${90-angulo}deg)`;
+  segmento.innerHTML = `<span style="display:block; transform:skewY(-${90-angulo}deg) rotate(-${angulo*i}deg);">${i}</span>`;
+  ruleta.appendChild(segmento);
+}
+
+// Forzar que siempre caiga en 13
+function girar(){
+  const numeroGanador = 13;
+  const vueltas = 5; 
+  const anguloFinal = (360 - (numeroGanador-1)*angulo);
+
+  ruleta.style.transform = `rotate(${vueltas*360 + anguloFinal}deg)`;
+}
+</script>
+
+</body>
+</html>
